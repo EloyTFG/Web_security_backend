@@ -1,6 +1,5 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/config');
-const Desafio = require('./desafioModel');
 
 const Pista = sequelize.define('Pista', {
   id_pista: {
@@ -15,14 +14,14 @@ const Pista = sequelize.define('Pista', {
   id_desafio: {
     type: DataTypes.INTEGER,
     references: {
-      model: Desafio,
-      key: 'id_desafio'
-    }
-  }
+      model: 'Desafio',
+      key: 'id_desafio',
+    },
+  },
 }, {
   timestamps: false,
-  tableName: 'Pista'
+  tableName: 'Pista',
 });
 
-
 module.exports = Pista;
+

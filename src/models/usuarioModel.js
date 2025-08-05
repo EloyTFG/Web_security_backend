@@ -1,7 +1,6 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/config');
 const Rol = require('./rolModel');
-const Progreso = require('./progresoModel');
 const Logro = require('./logroModel');
 
 const Usuario = sequelize.define('Usuario', {
@@ -35,18 +34,16 @@ const Usuario = sequelize.define('Usuario', {
     type: DataTypes.INTEGER,
     references: {
       model: Rol,
-      key: 'id_rol'
-    }
-  }
+      key: 'id_rol',
+    },
+  },
 }, {
   timestamps: false,
-  tableName: 'Usuario'
+  tableName: 'Usuario',
 });
 
 Usuario.belongsTo(Rol, { foreignKey: 'id_rol' });
-
-
-Progreso.belongsTo(Usuario, { foreignKey: 'id_usuario' });
-Usuario.hasMany(Logro, { foreignKey: 'id_usuario'  });
+Usuario.hasMany(Logro, { foreignKey: 'id_usuario' });
 
 module.exports = Usuario;
+
