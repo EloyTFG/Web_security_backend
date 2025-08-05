@@ -1,12 +1,6 @@
-
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/config');
-const Fase = require('./faseModel'); 
-const Pista = require('./pistaModel'); 
-const DocumentoAyuda = require('./documentoAyudaModel'); 
-const DocumentoPrevencion = require('./documentoPrevencionModel');
-const Progreso = require('./progresoModel');  
-const Usuario = require('./usuarioModel');
+
 const Desafio = sequelize.define('Desafio', {
   id_desafio: {
     type: DataTypes.INTEGER,
@@ -28,26 +22,15 @@ const Desafio = sequelize.define('Desafio', {
   id_fase: {
     type: DataTypes.INTEGER,
     references: {
-      model: Fase,
+      model: 'Fase',
       key: 'id_fase',
     },
     allowNull: false,
-  }
+  },
 }, {
   timestamps: false,
   tableName: 'Desafio',
 });
 
-Fase.hasMany(Desafio, { foreignKey: 'id_fase' });
-
-
-Desafio.hasMany(Pista, { foreignKey: 'id_desafio' });
-Pista.belongsTo(Desafio, { foreignKey: 'id_desafio' });
-
-Desafio.hasMany(DocumentoAyuda, { foreignKey: 'id_desafio' });
-DocumentoAyuda.belongsTo(Desafio, { foreignKey: 'id_desafio' });
-
-Desafio.hasMany(DocumentoPrevencion, { foreignKey: 'id_desafio' });
-DocumentoPrevencion.belongsTo(Desafio, { foreignKey: 'id_desafio' });
-
 module.exports = Desafio;
+

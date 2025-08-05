@@ -2,6 +2,7 @@ const { DataTypes } = require('sequelize');
 const sequelize = require('../config/config');
 const Usuario = require('./usuarioModel');
 const Desafio = require('./desafioModel');
+const { Model } = require('sequelize');
 
 const Progreso = sequelize.define('Progreso', {
   id_progreso: {
@@ -13,15 +14,15 @@ const Progreso = sequelize.define('Progreso', {
     type: DataTypes.INTEGER,
     references: {
       model: Usuario,
-      key: 'id_usuario'
-    }
+      key: 'id_usuario',
+    },
   },
   id_desafio: {
     type: DataTypes.INTEGER,
     references: {
       model: Desafio,
-      key: 'id_desafio'
-    }
+      key: 'id_desafio',
+    },
   },
   puntuacion: {
     type: DataTypes.INTEGER,
@@ -30,12 +31,20 @@ const Progreso = sequelize.define('Progreso', {
   tiempo_invertido: {
     type: DataTypes.TIME,
     allowNull: false,
-  }
+  },
 }, {
   timestamps: false,
-  tableName: 'Progreso'
+  tableName: 'Progreso',
 });
 
-Progreso.belongsTo(Desafio, { foreignKey: 'id_desafio' });
+if (Desafio && Desafio.prototype instanceof Model) {
+  Progreso.belongsTo(Desafio, { foreignKey: 'id_desafio' });
+}
+
+if (Usuario && Usuario.prototype instanceof Model) {
+  Progreso.belongsTo(Usuario, { foreignKey: 'id_usuario' });
+  Usuario.hasMany(Progreso, { foreignKey: 'id_usuario' });
+}
 
 module.exports = Progreso;
+

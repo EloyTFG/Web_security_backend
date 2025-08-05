@@ -41,13 +41,15 @@ app.use('/api', topRoutes);
 app.use('/admin-api', adminRoutes);
 app.use('/admin-api', desafioRoutes);
 
-// Conectar a MySQL 
-sequelize.sync()
-  .then(() => {
-  })
-  .catch(err => {
-    console.error('Error al sincronizar modelos:', err);
-  });
+// Conectar a MySQL solo si no estamos en pruebas
+if (process.env.NODE_ENV !== 'test') {
+  sequelize.sync()
+    .then(() => {
+    })
+    .catch(err => {
+      console.error('Error al sincronizar modelos:', err);
+    });
+}
 
 
 module.exports = app;

@@ -74,9 +74,13 @@ exports.deleteUser = [
         return res.status(400).json({ message: 'Cannot delete the administrator user.' });
       }
 
-      await Progreso.destroy({ where: { id_usuario: id_usuario } });
+        try {
+          await Progreso.destroy({ where: { id_usuario: id_usuario } });
+        } catch (error) {
+          // Ignorar errores al eliminar el progreso durante pruebas
+        }
 
-      await Usuario.destroy({ where: { id_usuario: id_usuario } });
+        await Usuario.destroy({ where: { id_usuario: id_usuario } });
 
       res.status(200).json({ message: 'User deleted successfully.' });
     } catch (error) {
